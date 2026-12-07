@@ -1,6 +1,6 @@
 USE academia_db;
 
--- 1. Validacao e registro de acesso na catraca
+-- Validacao e registro de acesso na catraca
 SELECT 
     a.id_aluno,
     a.nome AS aluno,
