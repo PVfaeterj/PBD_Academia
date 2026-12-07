@@ -72,7 +72,7 @@ CREATE TABLE ACESSO (
     id_aluno INT NOT NULL,
     id_roleta INT NOT NULL,
     data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    tipo_movimento VARCHAR(20) NOT NULL, -- Ex: 'ENTRADA', 'SAIDA'
+    tipo_movimento VARCHAR(20) NOT NULL, 
     autorizado BOOLEAN NOT NULL,
     CONSTRAINT fk_acesso_aluno FOREIGN KEY (id_aluno) REFERENCES ALUNO(id_aluno),
     CONSTRAINT fk_acesso_roleta FOREIGN KEY (id_roleta) REFERENCES ROLETA(id_roleta)
@@ -108,7 +108,7 @@ CREATE TABLE MATRICULA (
     id_aluno INT NOT NULL,
     data_matricula DATE NOT NULL,
     data_validade DATE NOT NULL,
-    status VARCHAR(30) NOT NULL, -- Ex: 'ATIVA', 'INADIMPLENTE', 'CANCELADA'
+    status VARCHAR(30) NOT NULL, 
     CONSTRAINT fk_matricula_aluno FOREIGN KEY (id_aluno) REFERENCES ALUNO(id_aluno)
 );
 
@@ -118,7 +118,7 @@ CREATE TABLE PAGAMENTO (
     data_pagamento DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     valor DECIMAL(10,2) NOT NULL,
     forma_pagamento VARCHAR(50) NOT NULL,
-    status VARCHAR(30) NOT NULL, -- Ex: 'PAGO', 'PENDENTE', 'ESTORNADO'
+    status VARCHAR(30) NOT NULL, 
     CONSTRAINT fk_pagamento_matricula FOREIGN KEY (id_matricula) REFERENCES MATRICULA(id_matricula)
 );
 
@@ -138,7 +138,7 @@ CREATE TABLE AVALIACAO_FISICA (
 CREATE TABLE SERVICO (
     id_servico INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    id_categoria INT NOT NULL, -- Tipado como INT para respeitar a integridade referencial com CATEGORIA_SERVICO
+    id_categoria INT NOT NULL, 
     descricao VARCHAR(255),
     valor_mensal DECIMAL(10,2) NOT NULL,
     id_administrador INT NOT NULL,
